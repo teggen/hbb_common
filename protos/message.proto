@@ -88,6 +88,20 @@ message LoginRequest {
   string my_platform = 13;
   bytes hwid = 14;
   string avatar = 17;
+  // Silent-mode controls signalled by the connecting client to the controlled
+  // peer. They let a specific connection override the controlled side's
+  // "allow-silent-direct-access" behaviour and govern session-close handling.
+  //
+  // Show the connection-manager window and the tray icon for this session even
+  // when the controlled side is configured to stay silent for direct IP access.
+  bool override_silent_mode = 18;
+  // When this session ends, hide the tray icon again (return to silent). Only
+  // meaningful together with `override_silent_mode`.
+  bool auto_hide_tray = 19;
+  // Forbid closing/disconnecting this session from the controlled (server) side:
+  // the disconnect actions in the connection-manager UI are disabled and
+  // server-side close requests for this connection are ignored.
+  bool prevent_close = 20;
 }
 
 message Terminal {

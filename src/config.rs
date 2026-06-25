@@ -2923,6 +2923,10 @@ pub mod keys {
     // When enabled, direct-IP sessions show no connection-manager window
     // (connect/disconnect/file-transfer) and the tray icon is hidden.
     pub const OPTION_ALLOW_SILENT_DIRECT_ACCESS: &str = "allow-silent-direct-access";
+    // Server-side opt-in: allow a connected operator with full control to flip
+    // `allow-silent-direct-access` on/off remotely over the control channel.
+    // `allow-*` prefix => defaults OFF.
+    pub const OPTION_ALLOW_REMOTE_SILENT_TOGGLE: &str = "allow-remote-silent-toggle";
     pub const OPTION_ALLOW_AUTO_RECORD_INCOMING: &str = "allow-auto-record-incoming";
     pub const OPTION_ALLOW_AUTO_RECORD_OUTGOING: &str = "allow-auto-record-outgoing";
     pub const OPTION_VIDEO_SAVE_DIRECTORY: &str = "video-save-directory";
@@ -3155,6 +3159,7 @@ pub mod keys {
         OPTION_AUTO_DISCONNECT_TIMEOUT,
         OPTION_ALLOW_ONLY_CONN_WINDOW_OPEN,
         OPTION_ALLOW_SILENT_DIRECT_ACCESS,
+        OPTION_ALLOW_REMOTE_SILENT_TOGGLE,
         OPTION_ALLOW_AUTO_RECORD_INCOMING,
         OPTION_ENABLE_ABR,
         OPTION_ALLOW_REMOVE_WALLPAPER,

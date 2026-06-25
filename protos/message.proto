@@ -873,7 +873,23 @@ message Misc {
     DisplayResolution change_display_resolution = 36;
     MessageQuery message_query = 37;
     int32 follow_current_display = 38;
+    SetSilentMode set_silent_mode = 39;
+    SilentModeState silent_mode_state = 40;
   }
+}
+
+// Controller -> controlled: flip the persistent `allow-silent-direct-access`
+// option remotely over the existing control channel.
+message SetSilentMode {
+  bool enable = 1; // desired state
+  bool query = 2;  // true => report current state only, do not change
+}
+
+// Controlled -> controller: acknowledge a SetSilentMode request and report state.
+message SilentModeState {
+  bool enabled = 1;   // resulting global silent-mode state
+  bool permitted = 2; // false => rejected (no permission or opt-in disabled)
+  bool changed = 3;   // whether this request actually flipped the value
 }
 
 message VoiceCallRequest {
